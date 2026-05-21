@@ -1,0 +1,433 @@
+/* ========================================
+   SPORTMASTER - КРАСНО-ЧЁРНАЯ ТЕМА
+   ======================================== */
+
+/* --- ОБЩИЕ НАСТРОЙКИ --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    padding-top: 80px;
+    color: #1a1a1a;
+}
+
+/* --- КРАСИВЫЕ ЗАГОЛОВКИ С ДРУГИМ ШРИФТОМ --- */
+h1, h2, h3, h4, .navbar-brand, .jumbotron h1 {
+    font-family: 'Oswald', 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 2.8rem;
+    background: linear-gradient(135deg, #1a1a1a 0%, #c0392b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+    h1:after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, #c0392b, #e74c3c);
+        border-radius: 2px;
+    }
+
+h2 {
+    font-size: 2rem;
+    color: #1a1a1a;
+    margin: 40px 0 25px 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #c0392b;
+    position: relative;
+}
+
+    h2:after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100px;
+        height: 2px;
+        background: #c0392b;
+    }
+
+h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #2c2c2c;
+    margin: 10px 0;
+}
+
+/* --- ШАПКА И НАВИГАЦИЯ --- */
+.navbar {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+    border-bottom: 3px solid #c0392b;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    padding: 8px 0;
+}
+
+.navbar-brand {
+    padding: 0;
+    transition: transform 0.3s ease;
+}
+
+    .navbar-brand:hover {
+        transform: scale(1.05);
+    }
+
+    .navbar-brand img {
+        height: 40px;
+        filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    /* Текстовый логотип (если нет картинки) */
+    .navbar-brand span {
+        background: #c0392b;
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 1.3rem;
+        letter-spacing: 2px;
+    }
+
+.navbar-nav .nav-link {
+    color: #ffffff !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 13px;
+    margin: 0 3px;
+    padding: 10px 15px !important;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+    font-family: 'Oswald', sans-serif;
+}
+
+    .navbar-nav .nav-link:hover {
+        color: #c0392b !important;
+        background: rgba(255,255,255,0.1);
+        transform: translateY(-2px);
+    }
+
+/* --- ОСНОВНОЙ КОНТЕНТ --- */
+.container.body-content {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 35px;
+    margin-bottom: 40px;
+    animation: fadeInUp 0.6s ease;
+}
+
+/* --- УМЕНЬШЕННЫЕ КАРТОЧКИ КАТЕГОРИЙ --- */
+.row.categories {
+    margin: 0 -8px;
+}
+
+.category-card {
+    padding: 0 8px;
+    margin-bottom: 16px;
+}
+
+    .category-card .card {
+        background: white;
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        text-align: center;
+        padding: 12px 8px;
+    }
+
+        .category-card .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(192,57,43,0.15);
+        }
+
+        .category-card .card img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .category-card .card:hover img {
+            transform: scale(1.05);
+        }
+
+        .category-card .card h4 {
+            font-size: 0.9rem;
+            margin: 10px 0 5px;
+            font-weight: 600;
+            color: #1a1a1a;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .category-card .card p {
+            font-size: 0.75rem;
+            color: #666;
+            margin: 0;
+            padding: 0 5px;
+        }
+
+/* Для 6 колонок на больших экранах */
+@media (min-width: 1200px) {
+    .category-card {
+        flex: 0 0 16.666666%;
+        max-width: 16.666666%;
+    }
+}
+
+/* Для планшетов */
+@media (max-width: 1199px) and (min-width: 768px) {
+    .category-card {
+        flex: 0 0 33.333333%;
+        max-width: 33.333333%;
+    }
+}
+
+/* Для телефонов */
+@media (max-width: 767px) {
+    .category-card {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+/* Карточка с результатами */
+.card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    background: #c0392b;
+    color: white;
+    font-weight: bold;
+    padding: 12px 20px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-body ul li {
+    margin-bottom: 8px;
+}
+
+/* --- JUMBOTRON (БАННЕР) --- */
+.jumbotron {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border-radius: 15px;
+    padding: 40px 30px;
+    margin-bottom: 40px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+    .jumbotron h1 {
+        background: none;
+        color: white;
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+        .jumbotron h1:after {
+            display: none;
+        }
+
+    .jumbotron p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+/* --- КНОПКИ --- */
+.btn {
+    border-radius: 30px;
+    padding: 8px 22px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+    border: none;
+    box-shadow: 0 4px 10px rgba(192,57,43,0.3);
+}
+
+    .btn-danger:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(192,57,43,0.4);
+    }
+
+.btn-default {
+    background: #f5f5f5;
+    color: #1a1a1a;
+    border: 1px solid #ddd;
+    font-size: 0.75rem;
+    padding: 5px 15px;
+}
+
+    .btn-default:hover {
+        background: #c0392b;
+        color: white;
+        border-color: #c0392b;
+    }
+
+/* --- СПИСКИ --- */
+ul {
+    background: #f9f9f9;
+    padding: 20px 20px 20px 40px;
+    border-radius: 10px;
+}
+
+li {
+    margin: 10px 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* --- ПОДВАЛ --- */
+footer {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: #bdc3c7;
+    padding: 25px 0;
+    text-align: center;
+    border-top: 3px solid #c0392b;
+}
+
+    footer p {
+        margin: 5px 0;
+        font-size: 0.85rem;
+    }
+
+/* --- АНИМАЦИИ --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Стили для форм регистрации и входа */
+.form-group {
+    margin-bottom: 20px;
+}
+
+    .form-group label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: block;
+        color: #1a1a1a;
+    }
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+    .form-control:focus {
+        border-color: #c0392b;
+        outline: none;
+        box-shadow: 0 0 5px rgba(192,57,43,0.3);
+    }
+
+.alert-danger {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+}
+
+    .alert-danger ul {
+        margin: 10px 0 0 20px;
+        background: none;
+        padding: 0;
+    }
+
+.btn {
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    border: none;
+    color: white;
+}
+
+    .btn-danger:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(192,57,43,0.3);
+    }
+
+.btn-default {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    color: #333;
+}
+
+    .btn-default:hover {
+        background: #e0e0e0;
+    }
+
+/* Стили для карусели */
+.carousel {
+    margin-bottom: 40px;
+}
+
+.carousel-caption {
+    background: rgba(0,0,0,0.5);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+    .carousel-caption h2 {
+        color: white;
+        border-bottom: none;
+    }
+
+        .carousel-caption h2:after {
+            display: none;
+        }
+
+    .carousel-caption .btn {
+        margin-top: 10px;
+    }

@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - SportMaster</title>
+    <link rel="icon" href="{% static 'app/content/favicon.ico' %}" type="image/x-icon">
+    <link rel="shortcut icon" href="{% static 'app/content/favicon.ico' %}" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="{% static 'app/content/site.css' %}" />
+</head>
+<body>
+
+    <!-- НАВИГАЦИОННАЯ ПАНЕЛЬ (ШАПКА) -->
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+        <div class="container">
+            <!-- ЛОГОТИП -->
+            <a href="/" class="navbar-brand">
+                <img src="{% static 'app/content/logo.jpg' %}" alt="SportMaster" height="40" />
+            </a>
+
+            <!-- КНОПКА ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ -->
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- МЕНЮ -->
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav ml-auto">
+                    <li class="nav-item"><a href="/" class="nav-link">Главная</a></li>
+                    <li class="nav-item"><a href="{% url 'about' %}" class="nav-link">О магазине</a></li>
+                    <li class="nav-item"><a href="{% url 'links' %}" class="nav-link">Полезные ссылки</a></li>
+                    <li class="nav-item"><a href="{% url 'blog' %}" class="nav-link">Блог</a></li>
+                    <li class="nav-item"><a href="{% url 'videopost' %}" class="nav-link">Видео</a></li>
+                    <li class="nav-item"><a href="{% url 'pool' %}" class="nav-link">Обратная связь</a></li>
+                    {% if user.is_superuser %}
+                    <li class="nav-item"><a href="{% url 'newpost' %}" class="nav-link">+ Новая статья</a></li>
+                    {% endif %}
+                    {% if user.is_authenticated %}
+                    <!-- Пользователь авторизован -->
+                    <li class="nav-item">
+                        <span class="nav-link" style="color: #c0392b;">Привет, {{ user.username }}!</span>
+                    </li>
+                    <li class="nav-item"><a href="{% url 'logout' %}" class="nav-link">Выйти</a></li>
+                    {% else %}
+                    <!-- Пользователь не авторизован -->
+                    <li class="nav-item"><a href="{% url 'registration' %}" class="nav-link">Регистрация</a></li>
+                    <li class="nav-item"><a href="{% url 'login' %}" class="nav-link">Вход</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="container body-content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="container">
+            <p>© {{ year }} - Магазин спортивных товаров «SportMaster»</p>
+            <p>Всё для бега, фитнеса и активного отдыха</p>
+        </div>
+    </footer>
+
+    <!-- ПОДКЛЮЧЕНИЕ JAVASCRIPT -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+</body>
+</html>

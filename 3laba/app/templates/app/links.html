@@ -1,0 +1,85 @@
+﻿{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+<h1>Полезные спортивные ресурсы</h1>
+<p class="lead">Наши партнёры и полезные сайты</p>
+
+<div class="row" style="display: flex; flex-wrap: wrap;">
+
+    <!-- Sportmaster -->
+    <div class="col-md-4" style="text-align: center; margin-bottom: 30px;">
+        <a href="https://www.sportmaster.ru" target="_blank">
+            <img src="{% static 'app/content/sportmaster.png' %}"
+                 alt="Sportmaster"
+                 style="max-width: 150px; height: auto; padding: 10px; background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        </a>
+        <h4 style="margin-top: 10px;">Sportmaster</h4>
+        <p>Крупнейший магазин спортивных товаров</p>
+    </div>
+
+    <!-- Decathlon -->
+    <div class="col-md-4" style="text-align: center; margin-bottom: 30px;">
+        <a href="https://www.decathlon.ru" target="_blank">
+            <img src="{% static 'app/content/decathlon.png' %}"
+                 alt="Decathlon"
+                 style="max-width: 150px; height: auto; padding: 10px; background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        </a>
+        <h4 style="margin-top: 10px;">Decathlon</h4>
+        <p>Доступные цены на инвентарь</p>
+    </div>
+
+    <!-- Nike -->
+    <div class="col-md-4" style="text-align: center; margin-bottom: 30px;">
+        <a href="https://www.nike.com" target="_blank">
+            <img src="{% static 'app/content/nike.png' %}"
+                 alt="Nike"
+                 style="max-width: 150px; height: auto; padding: 10px; background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        </a>
+        <h4 style="margin-top: 10px;">Nike</h4>
+        <p>Мировой бренд спортивной экипировки</p>
+    </div>
+
+</div>
+
+<div class="row" style="display: flex; flex-wrap: wrap;">
+
+    <!-- Adidas -->
+    <div class="col-md-4" style="text-align: center; margin-bottom: 30px;">
+        <a href="https://www.adidas.ru" target="_blank">
+            <img src="{% static 'app/content/adidas.png' %}"
+                 alt="Adidas"
+                 style="max-width: 150px; height: auto; padding: 10px; background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        </a>
+        <h4 style="margin-top: 10px;">Adidas</h4>
+        <p>Качественная экипировка</p>
+    </div>
+
+    <!-- YouTube -->
+    <div class="col-md-4" style="text-align: center; margin-bottom: 30px;">
+        <a href="https://www.youtube.com/results?search_query=%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B8" target="_blank">
+            <img src="{% static 'app/content/youtube.png' %}"
+                 alt="YouTube"
+                 style="max-width: 150px; height: auto; padding: 10px; background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        </a>
+        <h4 style="margin-top: 10px;">YouTube</h4>
+        <p>Бесплатные видеоуроки</p>
+    </div>
+
+    <!-- Запасное место, если нужен 6-й ресурс -->
+    <div class="col-md-4" style="text-align: center; margin-bottom: 30px;">
+        <a href="https://www.realsport.ru" target="_blank">
+            <div style="max-width: 150px; height: 100px; margin: 0 auto; background: #c0392b; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                <span style="color: white; font-weight: bold;">RealSport</span>
+            </div>
+        </a>
+        <h4 style="margin-top: 10px;">RealSport</h4>
+        <p>Спортивные новости</p>
+    </div>
+
+</div>
+
+<p style="margin-top: 30px; text-align: center;">
+    <a href="/" class="btn btn-danger">← Вернуться на главную</a>
+</p>
+{% endblock %}

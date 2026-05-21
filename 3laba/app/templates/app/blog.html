@@ -1,0 +1,32 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h1>Блог</h1>
+<p class="lead">Новости и статьи о спорте</p>
+
+{% for post in posts %}
+<hr />
+<div class="blog-post" style="margin-bottom: 30px;">
+    <h2>{{ post.title }}</h2>
+    <h5 style="color: #666;">{{ post.posted|date:"d.m.Y H:i" }}</h5>
+
+    <!-- Если есть автор, показываем -->
+    {% if post.author %}
+    <p style="color: #c0392b;">Автор: {{ post.author.username }}</p>
+    {% endif %}
+
+    <p>{{ post.description }}</p>
+
+    <!-- Кнопка "Читать далее" -->
+    <p>
+        <a href="{% url 'blogpost' parametr=post.id %}" class="btn btn-danger">
+            Читать далее →
+        </a>
+    </p>
+</div>
+{% empty %}
+<p>Пока нет статей. Зайдите в админку и добавьте первую статью.</p>
+{% endfor %}
+
+<a href="/" class="btn btn-default">← На главную</a>
+{% endblock %}

@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# База данных
+db.sqlite3
+
+# Статика
+staticfiles/
+
+# Виртуальное окружение
+env/
+venv/

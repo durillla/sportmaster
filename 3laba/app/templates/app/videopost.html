@@ -1,0 +1,33 @@
+{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+<h1>Видеотренировки</h1>
+<p class="lead">Простые упражнения для дома</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <h3>Утренняя зарядка</h3>
+            <video width="100%" controls poster="{% static 'app/media/pic1.jpg' %}">
+                <source src="{% static 'app/media/video1.mp4' %}" type="video/mp4">
+                Ваш браузер не поддерживает видео.
+            </video>
+            <p>5 минут бодрости на весь день</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <h3>Растяжка после тренировки</h3>
+            <video width="100%" controls poster="{% static 'app/media/pic2.jpg' %}">
+                <source src="{% static 'app/media/video2.mp4' %}" type="video/mp4">
+                Ваш браузер не поддерживает видео.
+            </video>
+            <p>Восстановление мышц и гибкость</p>
+        </div>
+    </div>
+</div>
+
+<a href="/" class="btn btn-default">← На главную</a>
+{% endblock %}
